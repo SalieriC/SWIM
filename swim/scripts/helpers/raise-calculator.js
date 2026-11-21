@@ -61,7 +61,11 @@ class RaiseApp extends SwimWindow {
             html.find('[data-rc="img"]').attr('src', res.img)
             html.find('[data-rc="text"]').text(res.text)
         })
-        html.find('input[data-field="target"]').trigger('focus')
+        // The window is not in the DOM yet while its listeners are activated (v14), so focus a moment later.
+        setTimeout(() => {
+            const input = this.element?.querySelector('input[data-field="target"]')
+            if (input) { input.focus(); input.select() }
+        }, 50)
     }
 
     async onAction(action) {
