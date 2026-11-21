@@ -229,8 +229,8 @@ class TravelApp extends LegacyApp {
 
 /** Shows the image of the travel method (to everybody unless in stealth mode, then with the sound). */
 function show_travel_image(option, stealthMode) {
-    const ip = new ImagePopout(option.image).render(true)
-    ip.options.title = t(option.name)
+    const ip = new foundry.applications.apps.ImagePopout({ src: option.image, window: { title: t(option.name) } })
+    ip.render(true)
     if (!stealthMode) {
         ip.shareImage()
         const volume = game.settings.get('swim', 'defaultVolume')
