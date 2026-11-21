@@ -35,3 +35,4 @@
 - BRSW support: uses `game.brsw.addActions` (BRSW 5.19+; `add_actions` was only a deprecated alias that is gone in 5.33).
 - Unshake / Unstun / Soak callbacks: SWIM re-registers them after BRSW's ready hook, so SWIM's macros run at turn start instead of BRSW's card.
 - Fix: BRSW's API only exists after its ready hook; SWIM now waits for `brswReady` before adding its actions / callbacks.
+- SWIM configuration window: tab buttons no longer use the reserved core action `tab` (error "You must pass both the tab and tab group identifier"); now `swimTab`.
