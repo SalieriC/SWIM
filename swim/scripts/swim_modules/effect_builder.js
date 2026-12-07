@@ -65,8 +65,8 @@ const GROUPS = { boost: ['boost', 'lower'], growth: ['growth', 'shrink'], speed:
 const ALIASES = { sound: 'silence' }
 // Options per power (what the old dialog showed):
 const RAISE = new Set(['boost', 'lower', 'beastFriend', 'invisibility', 'arcaneProtection', 'burrow', 'darksight', 'detect', 'disguise', 'elementalManipulation',
-    'empathy', 'farsight', 'fly', 'light', 'mindLink', 'puppet', 'relief', 'silence', 'speakLanguage', 'wallWalker', 'warriorsGift', 'blind', 'other'])
-const NOTHING = new Set(['sloth', 'confusion', 'environmentalProtection', 'intangibility', 'slumber'])
+    'empathy', 'farsight', 'fly', 'light', 'mindLink', 'puppet', 'relief', 'silence', 'speakLanguage', 'wallWalker', 'warriorsGift', 'blind', 'confusion', 'other'])
+const NOTHING = new Set(['sloth', 'environmentalProtection', 'intangibility', 'slumber'])
 
 /** The power that is preselected: the item's SWID if the builder supports that power, 'other' for any other power item, 'boost' without item. Pure. */
 export function resolve_default_power(item) {
@@ -132,7 +132,7 @@ class EffectBuilderApp extends SwimWindow {
         this.state = {
             power: resolve_default_power(item), search: '',
             raise: false, strong: false, damage: false, quickness: false,
-            protectionAmount: '2', protectionType: 'armor', damageBonus: '2', sizeAmount: '1', dieSteps: '1', deflection: 'Melee',
+            protectionAmount: '2', protectionType: 'armor', damageBonus: '2', sizeAmount: '1', dieSteps: '1', deflection: 'Melee', confusionStatus: 'distracted',
             otherPower: item?.name ?? '', durRounds: '0', durMinutes: '0',
         }
         if (this.state.power === 'shrink') { this.state.sizeAmount = '-1' }
@@ -202,6 +202,9 @@ class EffectBuilderApp extends SwimWindow {
         if (p === 'burden-tes') { html += text(t('SWIM.effectWin.burdenHint')) + this.#row(t('SWIM.effectWin.dieSteps'), this.#number('dieSteps')) }
         if (p === 'deflection') {
             html += this.#row(t('SWIM.effectWin.attackType'), this.#select('deflection', [['Melee', t('SWIM.gameTerm-Melee')], ['Ranged', t('SWIM.gameTerm-Ranged')], ['Raise', t('SWIM.gameTerm-Raise')]], st.deflection))
+        }
+        if (p === 'confusion') {
+            html += this.#row(t('SWIM.effectWin.confusionStatus'), this.#select('confusionStatus', [['distracted', t('SWIM.gameTerm-distracted')], ['vulnerable', t('SWIM.gameTerm-vulnerable')]], st.confusionStatus))
         }
         if (p === 'light') { html += text(t('SWIM.effectWin.lightHint')) }
         if (p === 'other') {
@@ -399,6 +402,8 @@ class EffectBuilderApp extends SwimWindow {
                 data.durationNoCombat = concentration ? 20 * 60 : 10 * 60
                 break
             case "confusion":
+                data.status = st.confusionStatus
+                data.degree = degree()
                 break
             case "damageField":
                 data.damage = !!st.damage
@@ -1176,11 +1181,13 @@ export async function effect_builder_gm(data) {
                     }
                 }
 
+                // With a raise both statuses are applied, otherwise only the chosen one.
+                const statuses = data.degree === 'raise'
+                    ? ['Distracted', 'Vulnerable']
+                    : [data.status === 'vulnerable' ? 'Vulnerable' : 'Distracted']
+
                 let aeData = {
-                    changes: [
-                        {key: `system.status.isDistracted`, mode: 5, value: true},
-                        {key: `system.status.isVulnerable`, mode: 5, value: true}
-                    ],
+                    changes: statuses.map((status) => ({key: `system.status.is${status}`, mode: 5, value: true})),
                     icon: data.icon || ICONS.confusion,
                     name: game.i18n.localize("SWIM.power-confusion"),
                     duration,

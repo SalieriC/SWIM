@@ -821,6 +821,7 @@
   "SWIM.effectWin.burdenHint": "This in- or decreases the carry weight die type without touching the Strength die type. Enter a value below; it's exact die steps so 1 would increase it from d6 to d8 for example.",
   "SWIM.effectWin.dieSteps": "Die type steps",
   "SWIM.effectWin.attackType": "Type of attack",
+  "SWIM.effectWin.confusionStatus": "Effect to inflict",
   "SWIM.effectWin.lightHint": "Only use this if you desire a <i>mobile</i> light, <i>attached to a token</i>.",
   "SWIM.effectWin.noPowers": "The caster has no powers; the effect is applied without a linked power.",
   "SWIM.effectWin.durationRounds": "Duration (rounds)",

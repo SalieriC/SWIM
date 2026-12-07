@@ -6,6 +6,7 @@
 ## [Unreleased]
 
 ### Changed
+- Effect Builder, Confusion: the "Cast with a raise" checkbox is available and a selection field "Effect to inflict" (Distracted or Vulnerable) is shown. Without a raise only the selected status is applied to the target, with a raise both (Distracted and Vulnerable).
 - Requires Foundry VTT v14 and SWADE 6.x. Support for Foundry v11 is dropped.
 
 - Active Effects are created in Foundry v14 / SWADE 6 format (changes with a type, image, duration with expiry). All of SWIM's effects (powers, injuries, fear, conditions, ammo, auras) are written this way.
