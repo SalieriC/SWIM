@@ -14,6 +14,10 @@
 - Uses Foundry v14's own APIs for sound, text enrichment, file picking and textures.
 
 ### Fixed
+- Reworked the **Shape Changer** carry-over. The form is created as the caster's type from the start and never switched afterwards. Smarts, Spirit and their linked skills, Edges, Hindrances, Powers, abilities, Ancestry, actions, all Power Point pools, wounds, bennies, fatigue and conviction come from the caster; Agility, Strength, Vigor, Size, Pace and derived stats from the form. Skills the form has for Smarts/Spirit are replaced by the caster's. The caster's Edges/Hindrances win over duplicates on the form. Extra Wounds the form would bring (Resilient, Large, ...) are ignored. Gear is not carried over.
+- Shape Changer: the caster's Active Effects (conditions, maintained powers from the Effect Builder, ...) move to the form and back with their remaining duration. Ending a maintained power still reaches its targets after somebody shape changed, and effects or Edges gained in the form (e.g. Warrior's Gift) are handed back on revert. Effects of the caster's Edges/Hindrances that change Agility, Strength or Vigor (and Pace for Hindrances, e.g. Elderly) are switched off on the form.
+- Shape Changer works for unlinked (NPC) tokens: reverting restores the token with its previous state.
+- Fixed the token size and the raise scale of shape changed tokens, the Shape Changer reading the wrong rank while in a form, no more skill windows opening on the GM when changing form, and the Shape Changer failing silently on errors (an error message is shown now).
 - Automatic vision no longer copies the values of a Darksight/Light effect into the token itself.
 - Better Rolls 2: Backlash on a critical failure and the BR2 ammo usage read the current Better Rolls card data again (they used field names that no longer exist).
 - The Raise Calculator / Combat Setup buttons were added twice if the setting was switched on again.

@@ -47,7 +47,9 @@ export async function effect_hooks() {
             try { await item.parent.updateEmbeddedDocuments("Item", updates) } catch (err) { console.warn("SWIM | Could not mark the items granted by a Warrior's Gift Edge", err) }
         }
     })
-    Hooks.on(`deleteActiveEffect`, async (condition, _, userID) => {
+    Hooks.on(`deleteActiveEffect`, async (condition, options, userID) => {
+        // The Shape Changer moves effects between the caster and the form (create, then delete): that is not the end of the effect.
+        if (options?.swimShapeChange) { return }
         const actor = condition.parent
         // Invisible
         if (((swim.is_first_gm() && condition.flags?.swim?.maintaining === game.i18n.localize(`SWIM.power-invisibility`) && condition.flags?.swim?.affected === true) || condition.flags?.swim?.maintaining === game.i18n.localize("SWIM.power-intangibility")) && swim.is_first_gm() && condition.flags?.swim?.affected === true) {

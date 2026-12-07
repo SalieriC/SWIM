@@ -30,7 +30,7 @@ export function sfx_hooks() {
         options.swimSfx = { wounds: actor.system?.wounds?.value, fatigue: actor.system?.fatigue?.value }
     })
     Hooks.on("updateActor", (actor, changes, options, userId) => {
-        if (userId !== game.user.id) { return }
+        if (userId !== game.user.id || options?.swimShapeChange) { return } // (values handed back by the Shape Changer are not new damage)
         const old = options?.swimSfx
         if (!old) { return }
         const wounds = changed(changes, "system.wounds.value")
@@ -45,14 +45,14 @@ export function sfx_hooks() {
         }
     })
     Hooks.on("createActiveEffect", (effect, options, userId) => {
-        if (userId !== game.user.id || effect.disabled || !(effect.parent instanceof Actor)) { return }
+        if (userId !== game.user.id || options?.swimShapeChange || effect.disabled || !(effect.parent instanceof Actor)) { return }
         const ids = condition_ids(effect)
         if (DOWN_IDS.some(id => ids.has(id))) { queue(effect.parent, "death") }
         if (ids.has("stunned")) { queue(effect.parent, "stunned") }
         if (ids.has("shaken")) { queue(effect.parent, "shaken") }
     })
     Hooks.on("deleteActiveEffect", (effect, options, userId) => {
-        if (userId !== game.user.id || effect.disabled || !(effect.parent instanceof Actor)) { return }
+        if (userId !== game.user.id || options?.swimShapeChange || effect.disabled || !(effect.parent instanceof Actor)) { return }
         const ids = condition_ids(effect)
         if (ids.has("shaken") || ids.has("stunned")) { queue(effect.parent, "unshake") }
         if (ids.has("incapacitated") || ids.has("dead")) { queue(effect.parent, "revive") }
