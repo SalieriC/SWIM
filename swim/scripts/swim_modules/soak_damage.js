@@ -500,7 +500,7 @@ class SoakApp extends LegacyApp {
 
         this.#busy = true
         try {
-            const r = await actor.rollAttribute('vigor')
+            const r = await actor.rollAttribute('vigor', { isRerollable: false })
             if (!r) { return } // the roll dialog was cancelled: nothing is spent
             if (!free) { await swim.spend_benny(token, true) }
             if (pp > 0) {
@@ -610,7 +610,7 @@ class SoakApp extends LegacyApp {
         }
         this.#busy = true
         try {
-            const r = await actor.rollAttribute('vigor')
+            const r = await actor.rollAttribute('vigor', { isRerollable: false })
             if (!r) { return }
             if (isReroll && !free) { await swim.spend_benny(token, true) }
             let total = r.total

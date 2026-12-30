@@ -595,7 +595,7 @@ class HealthCentreApp extends LegacyApp {
         const st = this.#state
         this.#busy = true
         try {
-            const r = await actor.rollAttribute('vigor')
+            const r = await actor.rollAttribute('vigor', { isRerollable: false })
             if (!r) { return } // the roll dialog was cancelled
             const edgeName = game.i18n.localize("SWIM.edge-fastHealer").toLowerCase()
             const edges = actor.items.filter((i) => i.name.toLowerCase() === edgeName && (i.type === "edge" || i.type === "ability"))

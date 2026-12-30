@@ -6,6 +6,7 @@
 ## [Unreleased]
 
 ### Changed
+- The SWADE chat messages of rolls made by SWIM (Unshake, Unstun, Soak, Natural Healing, Radiation, Tester, Heart Attack) no longer offer reroll buttons, which could break the flow of the SWIM windows. Use the reroll buttons inside the SWIM window instead.
 - Effect Builder, Confusion: the "Cast with a raise" checkbox is available and a selection field "Effect to inflict" (Distracted or Vulnerable) is shown. Without a raise only the selected status is applied to the target, with a raise both (Distracted and Vulnerable).
 - Requires Foundry VTT v14 and SWADE 6.x. Support for Foundry v11 is dropped.
 

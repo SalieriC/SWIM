@@ -310,7 +310,7 @@ class TesterApp extends LegacyApp {
         let sendBest = false
         try {
           do { // `break` = leave to the send step below (a `return` inside try/finally would skip it)
-            const r = await actor.rollSkill(skill.id)
+            const r = await actor.rollSkill(skill.id, { isRerollable: false })
             if (!r) { return } // the roll dialog was cancelled: nothing happened, nothing is spent
             if (isReroll) {
                 st.rerolls += 1
@@ -534,7 +534,7 @@ class ResistApp extends LegacyApp {
           do { // `break` = leave to the finish step below (a `return` inside try/finally would skip it)
             const { totalBennies: before } = await swim.check_bennies(targetToken, false)
             if (isReroll && !free && before < 1) { return ui.notifications.warn(t('SWIM.notification-noBenniesLeft')) }
-            const r = await actor.rollAttribute(attribute)
+            const r = await actor.rollAttribute(attribute, { isRerollable: false })
             if (!r) { return } // the roll dialog was cancelled: nothing happened, nothing is spent
             const elanEdge = !!find_edge(actor, "SWIM.edge-elan")
             if (isReroll && !free) {

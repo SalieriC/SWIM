@@ -330,7 +330,7 @@ class RadiationApp extends LegacyApp {
 
         this.#busy = true
         try {
-            const r = await actor.rollAttribute('vigor')
+            const r = await actor.rollAttribute('vigor', { isRerollable: false })
             if (!r) { return } // the roll dialog was cancelled: nothing happened, nothing is spent
             if (reroll === 'free') { st.freeReroll = false }
             if (reroll === 'benny') {

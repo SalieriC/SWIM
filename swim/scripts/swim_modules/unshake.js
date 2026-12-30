@@ -314,7 +314,7 @@ class UnshakeApp extends LegacyApp {
 
         this.#busy = true
         try {
-            const r = await actor.rollAttribute('spirit')
+            const r = await actor.rollAttribute('spirit', { isRerollable: false })
             if (!r) { return } // the roll dialog was cancelled: nothing happened
             if (isFree) { st.freeRerolls -= 1 }
             const bonus = unshake_bonuses(actor)

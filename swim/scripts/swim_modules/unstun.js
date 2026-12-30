@@ -277,7 +277,7 @@ class UnstunApp extends LegacyApp {
 
         this.#busy = true
         try {
-            const r = await actor.rollAttribute('vigor')
+            const r = await actor.rollAttribute('vigor', { isRerollable: false })
             if (!r) { return } // the roll dialog was cancelled: nothing happened, nothing is spent
             if (isReroll && !free) {
                 await swim.spend_benny(token)
