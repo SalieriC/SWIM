@@ -6,7 +6,7 @@ import { LegacyApp } from "./legacy_app.js"
  * - Body, two grouping modes (`groupBy`):
  *   - 'rank' (Shape Changer): grouped by the rank that is required for the creature's Size
  *     (Novice: Size -4 to -1, Seasoned: Size 0, Veteran: Size 1 to 2, Heroic: Size 3 to 4, Legendary: Size 5+), sorted by Size.
- *   - 'folder' (Summoner): grouped by the name of the actor's parent folder, folders and creatures sorted by name.
+ *   - 'folder' (Mighty Summoner): grouped by the name of the actor's parent folder, folders and creatures sorted by name.
  *   Entries with a `rankIdx` above the caster's rank are greyed out when `enforceRank` is on (players can't pick them, the GM can).
  *   Click a row (or Tab + Enter / Space) to select it, double-click to select and confirm.
  * - Optional extras between list and footer (checkbox, number, select) and an optional second action ("Revert form").
@@ -97,7 +97,7 @@ export class ActorPickerApp extends LegacyApp {
      * @param {{name,img,rankIdx}} data.caster
      * @param {Array} data.entries                   see picker_entry(); `group: 'special'` puts an entry in its own group on top
      * @param {'rank'|'folder'} [data.groupBy='rank']
-     * @param {boolean} [data.showRankBadge=true]    the circle with the rank letter on the right of each row (rank mode only)
+     * @param {boolean} [data.showRankBadge=true]    the circle with the rank letter on the right of each row (skipped for entries without a rank requirement)
      * @param {'arrow'|'link'} [data.bond='arrow']   what is drawn between the caster and the picked creature in the header
      * @param {string} [data.introIcon='fas fa-paw'] icon in front of the intro text ('pentagram' or Font Awesome classes)
      * @param {boolean} [data.enforceRank=false]     grey out (and for players block) entries whose `rankIdx` is above the caster's rank
@@ -138,7 +138,7 @@ export class ActorPickerApp extends LegacyApp {
         const bondHtml = bond === 'link'
             ? `<span class="swim-ap-bond" title="${esc(t('SWIM.picker.bound'))}"><i class="fas fa-link"></i></span>`
             : `<i class="fas fa-arrow-right swim-ap-arrow"></i>`;
-        const modifiers = [this.#byRank() ? '' : 'swim-ap--folders', this.#byRank() && this.#opts.showRankBadge !== false ? '' : 'swim-ap--no-rank-badge'].join(' ').trim();
+        const modifiers = [this.#byRank() ? '' : 'swim-ap--folders', this.#opts.showRankBadge === false ? 'swim-ap--no-rank-badge' : ''].join(' ').trim();
         const extrasHtml = (extras ?? []).map((x) => this.#extra(x)).join('');
         return $(`
       <div class="swim-ap ${modifiers}">
@@ -299,7 +299,7 @@ export class ActorPickerApp extends LegacyApp {
         title="${esc(locked ? badgeTitle : e.name)}">
       <img class="swim-ap-icon" src="${esc(e.img)}" alt="" draggable="false">
       <span class="swim-ap-name"><span class="swim-ap-nametext">${esc(e.name)}</span><span class="swim-ap-chips">${chips}</span></span>
-      ${this.#byRank() && this.#opts.showRankBadge !== false ? `<span class="swim-ap-rank" title="${esc(badgeTitle)}">${badge}</span>` : ''}
+      ${this.#opts.showRankBadge !== false && e.rankIdx != null ? `<span class="swim-ap-rank" title="${esc(badgeTitle)}">${badge}</span>` : ''}
     </div>`;
     }
 

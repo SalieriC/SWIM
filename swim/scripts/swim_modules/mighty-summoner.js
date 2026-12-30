@@ -75,8 +75,12 @@ export async function summoner_script(data) {
 
     async function main() {
         const casterRank = rank_of_actor(actor)
-        // No Size limit for summons (rank: null). The only rank requirement is Mirror Self (Veteran, rank index 2): greyed out below that, GM can override.
-        const entries = totalContent.map(each => picker_entry(each, { rankIdx: null }))
+        // Size rule: like for Shape Change, the Size of a summoned creature is limited by the summoner's rank
+        // (see rank_for_size()): creatures above it are greyed out for players, the GM can still pick them.
+        // The setting 'ignoreSummonerSizeRule' lifts the limit for everybody. The only separate rank requirement
+        // is Mirror Self (Veteran, rank index 2), which stays in place even with the setting on (GM can override).
+        const ignoreRank = game.settings.get("swim", "ignoreSummonerSizeRule") === true
+        const entries = totalContent.map(each => picker_entry(each, ignoreRank ? { rankIdx: null } : {}))
         entries.push(picker_entry(actor, { id: 'mirror', name: game.i18n.localize("SWIM.power-mirrorSelf"), group: 'special', rankIdx: MIRROR_SELF_RANK }))
 
         const extras = []
@@ -99,7 +103,6 @@ export async function summoner_script(data) {
             introIcon: 'pentagram',
             bond: 'link',
             groupBy: 'folder',
-            showRankBadge: false,
             caster: { name: token.name, img: token.document.texture.src, rankIdx: casterRank },
             entries,
             enforceRank: true,

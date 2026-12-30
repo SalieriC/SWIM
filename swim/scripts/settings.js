@@ -49,6 +49,7 @@ export const settingVariables = [
         min: SWIM.NUM_MORPHS_MIN, max: SWIM.NUM_MORPHS_MAX, step: 1},
     {id: 'effectBuilder-usePowerIcons', config_type: Boolean, tab: "Macro Options", default: false},
     {id: 'ignoreShapeChangeSizeRule', config_type: Boolean, tab: "Macro Options", default: false},
+    {id: 'ignoreSummonerSizeRule', config_type: Boolean, tab: "Macro Options", default: false},
     {id: 'mirrorToken', config_type: String, tab: "Macro Options", default: "character", 
         options: [
             {value: 'all', locaString: 'SWIM.Option-characterAndNPC'},

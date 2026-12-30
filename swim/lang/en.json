@@ -297,6 +297,8 @@
   "SWIM.label-maintaining": "Maintaining {powerName}",
   "SWIM.ignoreShapeChangeSizeRuleName": "Ignore Shape Change Size Rule:",
   "SWIM.ignoreShapeChangeSizeRuleHint": "Enable this to ignore the characters rank when shape changing. The GM will always ignore the rank requirement, even if disabled.",
+  "SWIM.ignoreSummonerSizeRuleName": "Ignore Summoner Size Rule:",
+  "SWIM.ignoreSummonerSizeRuleHint": "Enable this to ignore the summoner's rank when summoning (Mirror Self is unaffected). The GM will always ignore the rank requirement, even if disabled.",
   "SWIM.campfireImgOnName": "Lit Campfire Texture:",
   "SWIM.campfireImgOnHint": "The texture for the lit campfire texture produced in the campfire builder.",
   "SWIM.power-other": "Other",
